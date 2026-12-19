@@ -1,0 +1,288 @@
+body {
+  background-color: #f6f1e9;
+}
+
+#weekdays,
+#daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+#daysGrid div {
+  border: 1px solid #6b4a2f;
+  min-height: 70px;
+  padding: 6px;
+  border-radius: 10px;
+}
+
+#weekdays div {
+  text-align: center;
+  font-weight: bold;
+  color: #1f3a5f;
+}
+
+#monthTitle {
+  text-align: center;
+  font-size: 1.5em;
+  margin-bottom: 10px;
+  color: #6b4a2f;
+}
+
+#calendar {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  text-transform: uppercase;
+  color: #1f3a5f;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  background: linear-gradient(to right, #1f3a5f, #3a6ea5);
+  color: #f6f1e9;
+  border: none;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-size: 1em;
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+  transition: filter 0.2s ease;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Minimalist panel: no box, just a thin line separating it from the calendar */
+#dayPanel {
+  max-width: 700px;
+  margin: 24px auto;
+  padding-top: 16px;
+  border-top: 1px solid #1f3a5f;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+/* .hidden must win over #dayPanel's display: flex */
+#dayPanel.hidden {
+  display: none;
+}
+
+#dayPanel h2 {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1f3a5f;
+}
+
+/* "Reminders: DEC 13, 2026 at 12:00 and 21:00" under the title */
+#reminderInfo {
+  flex-basis: 100%;
+  margin: -6px 0 0;
+  font-size: 0.85em;
+  color: #6b4a2f;
+}
+
+/* Inputs with only an underline */
+#dayPanel input {
+  padding: 8px 2px;
+  border: none;
+  border-bottom: 1px solid #6b4a2f;
+  background: transparent;
+  font-size: 1em;
+  color: #1f3a5f;
+  outline: none;
+}
+
+#dayPanel input:focus {
+  border-bottom: 2px solid #1f3a5f;
+}
+
+#dayPanel input[type="text"] {
+  flex: 1;
+  min-width: 140px;
+}
+
+/* Close is a quiet outlined button so Save stands out */
+#closeBtn {
+  background: transparent;
+  color: #1f3a5f;
+  border: 1px solid #1f3a5f;
+}
+
+#birthdayList {
+  flex-basis: 100%;
+}
+
+#birthdayList div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e6dccd;
+  color: #1f3a5f;
+}
+
+/* Backup buttons: small and quiet, at the bottom of the page */
+#backupBar {
+  max-width: 700px;
+  margin: 40px auto 20px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+#backupBar button {
+  background: transparent;
+  color: #1f3a5f;
+  border: 1px solid #1f3a5f;
+  padding: 6px 14px;
+  font-size: 0.85em;
+}
+
+#backupBar {
+  flex-wrap: wrap; /* buttons go to a new line on small screens */
+}
+
+/* The message after an import, like "Imported: 1,598 added" */
+#importMessage {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  text-align: center;
+  color: #1f3a5f;
+  font-size: 0.9em;
+}
+
+#birthdayList button {
+  padding: 5px 12px;
+  font-size: 0.85em;
+}
+
+/* ---------- SEARCH ---------- */
+
+/* Same width as the calendar, sits between the title and the calendar */
+#searchBox {
+  position: relative; /* so the results can drop down right under it */
+  max-width: 700px;
+  margin: 0 auto 22px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Magnifying glass, drawn with lines */
+.search-icon {
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #6b4a2f;
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none; /* clicks go through to the box */
+}
+
+/* Just an underline, like the Name box */
+#searchInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 4px 8px 26px; /* room on the left for the icon */
+  border: none;
+  border-bottom: 1px solid #6b4a2f;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.95em;
+  color: #1f3a5f;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#searchInput::placeholder {
+  color: #9a8470;
+}
+
+/* When you click in: the line turns blue (without moving the page) */
+#searchInput:focus {
+  border-bottom-color: #1f3a5f;
+  box-shadow: 0 1px 0 #1f3a5f;
+}
+
+/* The drop-down list of results, floating above the calendar */
+#searchResults {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 280px;
+  overflow-y: auto;
+  background: #fbf8f3; /* a touch lighter than the page, so it stands out */
+  border: 1px solid #e6dccd;
+  border-top: none;
+  box-shadow: 0 8px 18px rgba(31, 58, 95, 0.08);
+}
+
+.search-result {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e6dccd;
+  color: #1f3a5f;
+  cursor: pointer;
+}
+
+.search-result:hover {
+  background: #efe6d8;
+}
+
+/* The birthday on the right: small, brown, uppercase */
+.search-date {
+  color: #6b4a2f;
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+}
+
+/* "No one found." and "...and 40 more" */
+.search-note {
+  padding: 9px 12px;
+  color: #9a8470;
+  font-size: 0.85em;
+}
+
+/* Clickable day boxes */
+#daysGrid div {
+  cursor: pointer;
+  position: relative;
+}
+
+/* Small blue dot on days that have a birthday */
+#daysGrid div.has-birthday::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #1f3a5f;
+}

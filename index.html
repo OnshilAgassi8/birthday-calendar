@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Woosung's Birthday Calendar</title>
+    <link rel="stylesheet" href="styles.css" />
+    
+  </head>
+  <body>
+    <h1>Woosung's Birthday Calendar</h1>
+
+    <!-- Search: type a name or a date, results drop down underneath -->
+    <div id="searchBox">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="16.5" y1="16.5" x2="21" y2="21" />
+      </svg>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search a name or a date (e.g. 14 Mar)"
+        autocomplete="off"
+      />
+      <div id="searchResults" class="hidden"></div>
+    </div>
+
+    <div id="calendar">
+      <div class="calendar-header">
+        <button id="prevBtn">‹</button>
+        
+        <div id="monthTitle"></div>
+
+        <button id="nextBtn">›</button>
+      </div>
+
+      <div id="weekdays"></div>
+      <div id="daysGrid"></div>
+    </div>
+
+
+    <div id="dayPanel" class="hidden">
+      <h2 id="popupTitle">Add Birthday</h2>
+        <p id="reminderInfo"></p>
+        <input type="text" id="nameValue" placeholder="Name" />
+        <button id="saveBtn">Save</button>
+        <button id="closeBtn">Close</button>
+         <div id="birthdayList"></div>
+    </div>
+
+    <!-- Backup: save birthdays to a file, or load them back from a file -->
+    <div id="backupBar">
+      <button id="exportBtn">Download backup</button>
+      <button id="importBtn">Load backup</button>
+      <input type="file" id="importFile" accept=".json" hidden />
+      <button id="csvBtn">Import Excel (CSV)</button>
+      <input type="file" id="csvFile" accept=".csv,.txt" hidden />
+    </div>
+    <p id="importMessage"></p>
+
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+# Files Git should NEVER send to GitHub.
+
+# PRIVATE: the client's real data (names and birthdays of real people)
+*.xlsx
+*.xls
+*.csv
+!sample-birthdays.csv
+birthdays-backup*.json
+
+# Downloaded tools: big, and "npm install" can always rebuild them
+node_modules/
+
+# A copy of the website made by "npm run copy": no need to save it twice
+www/
+
+# Windows / editor clutter
+Thumbs.db
+.vscode/

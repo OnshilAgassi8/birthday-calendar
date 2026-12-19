@@ -1,0 +1,13 @@
+# Files Vercel should NEVER put online.
+# The client's sheet has real people's names and birthdays, so it stays private.
+*.csv
+*.xls
+*.xlsx
+*.json
+*.md
+
+# The Android app parts: not needed for the website
+android
+www
+node_modules
+copy-web.js

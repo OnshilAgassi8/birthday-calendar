@@ -1,0 +1,22 @@
+{
+  "name": "birthday-calendar",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "sync": "npm run copy && npx cap sync android",
+    "open": "npx cap open android",
+    "copy": "node copy-web.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0"
+  }
+}
